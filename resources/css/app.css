@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+/* ===== GANTI WARNA DI SINI ===== */
+@theme {
+    --color-utama: #059669;
+    --color-utama-tua:#115e59;
+    --color-utama-muda:#d1fae5;
+}
+
+/* ===== ATUR NAVBAR DI SINI ===== */
+:root {
+    --navbar-warna: #ffffff;
+    --navbar-jarak: 1rem;      /* makin besar, navbar makin tinggi */
+    --navbar-logo: 1.25rem;    /* ukuran tulisan logo */
+}
+
+@layer components {
+    .navbar      { background-color: var(--navbar-warna); }
+    .navbar-isi  { padding-block: var(--navbar-jarak); }
+    .navbar-logo { font-size: var(--navbar-logo); }
+}
