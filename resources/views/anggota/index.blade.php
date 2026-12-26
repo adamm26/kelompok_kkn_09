@@ -1,27 +1,10 @@
-<!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>KKN Kelompok 09</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-slate-50 text-slate-800">
+@extends('layouts.app')
 
-    <!-- Navbar -->
-    <nav class="navbar sticky top-0 z-10 shadow-sm">
-    <div class="navbar-isi max-w-5xl mx-auto px-6 flex justify-between items-center">
-            <a href="/anggota" class="navbar-logo font-bold text-utama">KKN 09</a>
-            <div class="flex items-center gap-4 text-sm">
-                <a href="#anggota" class="hover:text-utama">Anggota</a>
-                <a href="/anggota/create" class="bg-utama hover:bg-utama-tua text-white px-4 py-2 rounded-full">+ Tambah</a>
-            </div>
-        </div>
-    </nav>
+@section('content')
 
     <!-- Header kelompok -->
     <header class="bg-linear-to-br from-emerald-600 to-teal-800 text-white text-center px-6 py-16">
-        <p class="uppercase tracking-widest text-sm text-emerald-100">Kuliah Kerja Nyata</p>
+        <p class="uppercase tracking-widestR text-sm text-emerald-100">Kuliah Kerja Nyata</p>
         <h1 class="text-4xl font-bold mt-2">Kelompok 09</h1>
         <p class="mt-3 text-emerald-50">Desa (isi nama desa) · Periode (isi periode)</p>
         <span class="inline-block mt-5 bg-white/20 px-4 py-1 rounded-full text-sm">{{ $daftar->count() }} anggota</span>
@@ -64,8 +47,4 @@
         </div>
     </main>
 
-    <footer class="text-center text-sm text-slate-400 py-6">
-        © {{ date('Y') }} KKN Kelompok 09
-    </footer>
-</body>
-</html>
+@endsection

@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Edit Anggota</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-gray-100 text-gray-900 p-6">
+@extends('layouts.app')
+
+@section('title', 'Edit Anggota')
+
+@section('content')
+<div class="px-6 py-10">
     <form action="/anggota/{{ $anggota->id }}" method="POST" enctype="multipart/form-data"
           class="max-w-md mx-auto bg-white p-6 rounded-xl shadow space-y-3">
         @csrf
@@ -22,12 +19,17 @@
                    class="w-full border rounded p-2">
         @endforeach
 
-        <p class="text-sm text-gray-500">Kosongkan jika tidak ingin ganti foto.</p>
+        @if ($anggota->foto)
+            <img src="{{ asset('storage/' . $anggota->foto) }}" alt="{{ $anggota->nama }}"
+                 class="w-24 h-24 rounded-full object-cover">
+        @endif
+        <p class="text-sm text-slate-500">Kosongkan jika tidak ingin ganti foto.</p>
         <input type="file" name="foto" accept="image/*" class="w-full">
+
         <textarea name="bio" placeholder="Bio" class="w-full border rounded p-2">{{ old('bio', $anggota->bio) }}</textarea>
 
-        <button class="bg-blue-600 text-white px-4 py-2 rounded">Update</button>
-        <a href="/anggota" class="ml-2 text-gray-600">Batal</a>
+        <button class="bg-utama hover:bg-utama-tua text-white px-4 py-2 rounded">Update</button>
+        <a href="/anggota" class="ml-2 text-slate-600">Batal</a>
     </form>
-</body>
-</html>
+</div>
+@endsection

@@ -4,6 +4,7 @@ use App\Http\Controllers\AnggotaController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/anggota');
+Route::view('/', 'beranda');
 
 Route::get('/anggota', [AnggotaController::class, 'index']);
 Route::get('/anggota/create', [AnggotaController::class, 'create']);
