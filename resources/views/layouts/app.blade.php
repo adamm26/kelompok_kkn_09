@@ -14,6 +14,7 @@
                 <a href="/" class="hover:text-utama">Beranda</a>
                 <a href="/anggota" class="hover:text-utama">Anggota</a>
                 <a href="/program" class="hover:text-utama">Program</a>
+                <a href="/galeri" class="hover:text-utama">Galeri</a>
                 <a href="/anggota/create" class="bg-utama hover:bg-utama-tua text-white px-4 py-2 rounded-full">+ Tambah</a>
             </div>
         </div>
