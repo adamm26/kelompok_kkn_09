@@ -15,9 +15,9 @@
         <div class="grid md:grid-cols-2 gap-10 items-center">
             <!-- Kiri: teks -->
             <div class="text-center md:text-left">
-                <h2 class="text-5xl font-bold tracking-tight">Tentang Kami</h2>
-                <p class="mt-5 text-lg text-slate-600">(Tulis perkenalan singkat kelompok dan tujuan KKN di sini.)</p>
-                <a href="/anggota" class="inline-block mt-6 bg-utama text-white px-6 py-3 rounded-full">Lihat Semua Tim</a>
+                <h2 data-muncul class="text-5xl font-bold tracking-tight">Tentang Kami</h2>
+                <p data-muncul class="mt-5 text-lg text-slate-600">(Tulis perkenalan singkat kelompok dan tujuan KKN di sini.)</p>
+                <a data-muncul href="/anggota" class="inline-block mt-6 bg-utama text-white px-6 py-3 rounded-full">Lihat Semua Tim</a>
             </div>
 
             <!-- Kanan: foto anggota bergantian -->
