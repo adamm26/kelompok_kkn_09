@@ -15,7 +15,13 @@
                 <a href="/anggota" class="hover:text-utama">Anggota</a>
                 <a href="/program" class="hover:text-utama">Program</a>
                 <a href="/galeri" class="hover:text-utama">Galeri</a>
+            @auth
                 <a href="/anggota/create" class="bg-utama hover:bg-utama-tua text-white px-4 py-2 rounded-full">+ Tambah</a>
+                <form action="/logout" method="POST">
+        @csrf
+        <button class="text-red-600">Logout</button>
+        </form>
+    @endauth
             </div>
         </div>
     </nav>

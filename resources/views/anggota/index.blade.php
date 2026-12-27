@@ -31,6 +31,7 @@
                     <p class="mt-2 text-sm text-slate-500">{{ $a->jurusan }}</p>
                     <p class="mt-3 text-sm">{{ $a->bio }}</p>
 
+                    @auth
                     <div class="flex justify-center gap-4 mt-4 pt-4 border-t text-sm">
                         <a href="/anggota/{{ $a->id }}/edit" class="text-blue-600">Edit</a>
                         <form action="/anggota/{{ $a->id }}" method="POST"
@@ -40,6 +41,7 @@
                             <button class="text-red-600">Hapus</button>
                         </form>
                     </div>
+                @endauth
                 </div>
             @empty
                 <p class="col-span-full text-center text-slate-500">Belum ada anggota.</p>

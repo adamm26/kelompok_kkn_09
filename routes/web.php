@@ -1,25 +1,30 @@
 <?php
 
 use App\Http\Controllers\AnggotaController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProgramKerjaController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GaleriController;
+use App\Http\Controllers\ProgramKerjaController;
+use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/anggota');
+// Bisa dilihat siapa saja
 Route::view('/', 'beranda');
-
 Route::get('/anggota', [AnggotaController::class, 'index']);
+Route::get('/program', [ProgramKerjaController::class, 'index']);
 Route::get('/galeri', [GaleriController::class, 'index']);
-Route::get('/galeri/create', [GaleriController::class, 'create']);
-Route::post('/galeri', [GaleriController::class, 'store']);
-Route::delete('/galeri/{galeri}', [GaleriController::class, 'destroy']);
-Route::get('/galeri/{galeri}/edit', [GaleriController::class, 'edit']);
-Route::put('/galeri/{galeri}', [GaleriController::class, 'update']);
-Route::get('/anggota/create', [AnggotaController::class, 'create']);
-Route::post('/anggota', [AnggotaController::class, 'store']);
-Route::get('/anggota/{anggota}/edit', [AnggotaController::class, 'edit']);
-Route::put('/anggota/{anggota}', [AnggotaController::class, 'update']);
-Route::delete('/anggota/{anggota}', [AnggotaController::class, 'destroy']);
-Route::resource('program', ProgramKerjaController::class)
-    ->except(['show'])
-    ->parameters(['program' => 'programKerja']);
+
+Route::view('/login', 'login')->name('login')->middleware('guest');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+
+// Khusus admin
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::resource('anggota', AnggotaController::class)
+        ->except(['index', 'show'])
+        ->parameters(['anggota' => 'anggota']);
+    Route::resource('program', ProgramKerjaController::class)
+        ->except(['index', 'show'])
+        ->parameters(['program' => 'programKerja']);
+    Route::resource('galeri', GaleriController::class)
+        ->except(['index', 'show'])
+        ->parameters(['galeri' => 'galeri']);
+});
