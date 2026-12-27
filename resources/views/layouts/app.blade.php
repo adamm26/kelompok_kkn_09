@@ -8,9 +8,10 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
     <nav class="navbar sticky top-0 z-10 shadow-sm">
-        <div class="navbar-isi max-w-5xl mx-auto px-6 flex justify-between items-center">
+        <div class="navbar-isi max-w-5xl mx-auto px-6 flex flex-wrap gap-3 justify-between items-center">
             <a href="/anggota" class="navbar-logo font-bold text-utama">KKN 09</a>
-            <div class="flex items-center gap-4 text-sm">
+
+            <div class="flex flex-wrap items-center gap-3 text-sm">
                 <a href="/" class="hover:text-utama">Beranda</a>
                 <a href="/anggota" class="hover:text-utama">Anggota</a>
                 <a href="/program" class="hover:text-utama">Program</a>

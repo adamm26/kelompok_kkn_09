@@ -7,7 +7,7 @@ use App\Http\Controllers\ProgramKerjaController;
 use Illuminate\Support\Facades\Route;
 
 // Bisa dilihat siapa saja
-Route::view('/', 'beranda');
+Route::get('/', fn () => view('beranda', ['daftar' => \App\Models\Anggota::all()]));
 Route::get('/anggota', [AnggotaController::class, 'index']);
 Route::get('/program', [ProgramKerjaController::class, 'index']);
 Route::get('/galeri', [GaleriController::class, 'index']);
